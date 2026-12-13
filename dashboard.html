@@ -3,86 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard corsa</title>
+<title>Dashboard 10 km</title>
 <style>
-:root{--ink:#111;--red:#ff2e2e;--yellow:#ffd60a;--bg:#f4f1ea;--card:#fff}
+:root{--bg:#0a0c10;--card:#12161c;--line:#232a33;--ink:#e6edf3;--mute:#8b96a5;--cy:#38e1ff;--lime:#b6ff3b;--pink:#ff5c7a;--amber:#ffb020}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
-header{background:var(--yellow);border-bottom:6px solid var(--ink);padding:22px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bahnschrift","Segoe UI",system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0f151d,#0a0c10)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-h1{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(28px,5vw,46px);margin:0;letter-spacing:1px;text-transform:uppercase}
-.sub{font-size:13px;margin-top:4px;font-weight:600}
-.count{background:var(--ink);color:var(--yellow);padding:10px 18px;text-align:center;border-radius:4px}
-.count b{display:block;font-family:Impact,"Arial Black",sans-serif;font-size:40px;line-height:1}
-.count span{font-size:12px;text-transform:uppercase;letter-spacing:1px}
-.bar{display:flex;gap:8px;margin:20px 0 6px}
-.bar button{font:inherit;font-weight:800;text-transform:uppercase;border:3px solid var(--ink);background:#fff;padding:7px 14px;cursor:pointer}
-.bar button.on{background:var(--ink);color:var(--yellow)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0 22px}
-.kpi{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 14px}
-.kpi span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
-.kpi b{display:block;font-family:Impact,"Arial Black",sans-serif;font-size:34px;color:var(--red);margin-top:2px}
-.kpi small{font-size:12px;color:#555}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:20px}
-.card{background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px 16px;min-width:0}
-.card h2{margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding:20px 0}
+h1{margin:0;font-size:clamp(30px,6vw,52px);letter-spacing:4px;text-transform:uppercase;font-weight:700}
+h1 span{color:var(--cy)}
+.sub{font-size:13px;color:var(--mute);margin-top:6px;letter-spacing:1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.bar button{font:inherit;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);background:var(--card);color:var(--mute);padding:7px 16px;border-radius:999px;cursor:pointer}
+.bar button.on{background:var(--cy);color:#0a0c10;border-color:var(--cy)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.kpi span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute)}
+.kpi b{display:block;font-size:32px;font-weight:700;color:var(--cy);margin-top:2px;text-shadow:0 0 14px rgba(56,225,255,.35)}
+.kpi small{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.card h2{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--mute);font-weight:700}
 .card.main{grid-column:1/-1}
-.leg{font-size:12px;margin-bottom:6px;font-weight:600}
-.leg i{display:inline-block;width:11px;height:11px;margin:0 5px 0 12px;vertical-align:-1px}
+.leg{font-size:12px;margin-bottom:6px;color:var(--mute)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 12px;vertical-align:-1px}
 .leg i:first-child{margin-left:0}
-.grid line.grid{stroke:#ddd;stroke-width:1}
-text.ax{font-size:11px;fill:#555}
-.empty{padding:50px 0;text-align:center;color:#777;font-size:14px}
+text.ax{font-size:11px;fill:#8b96a5}
+.empty{padding:50px 0;text-align:center;color:var(--mute);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px;border-bottom:3px solid var(--ink);padding:6px 8px}
-td{padding:7px 8px;border-bottom:1px solid #e3e3e3}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:8px;border-bottom:1px solid #1a2028;vertical-align:top}
 .tw{overflow-x:auto}
-#tip{position:fixed;pointer-events:none;background:#111;color:#fff;padding:7px 10px;font-size:12px;border-radius:4px;display:none;z-index:9;max-width:240px}
-.pill{display:inline-block;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1px;padding:4px 10px;border:3px solid var(--ink);margin-right:10px;vertical-align:2px}
-.p-hi{background:var(--red);color:#fff}.p-mid{background:#ff8a00}.p-lo{background:var(--yellow)}.p-race{background:var(--ink);color:var(--yellow)}
+.pill{display:inline-block;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:1.5px;padding:4px 12px;border-radius:999px;margin-right:10px;vertical-align:2px;color:#0a0c10}
+.p-hi{background:var(--pink)}.p-mid{background:var(--amber)}.p-lo{background:var(--lime)}.p-max{background:#ff2e63;color:#fff}.p-race{background:var(--cy)}
 .nx{font-size:19px;margin:8px 0 2px}
-.when{font-size:13px;color:#555;margin-bottom:8px}
-.kv td:first-child{font-weight:700;width:170px;vertical-align:top}
-.rem{margin:10px 0 0;padding-left:20px;font-size:14px}.rem li{margin:5px 0}
-.hint{font-size:12px;color:#555;margin:0 0 8px}
-tr.now td{background:#fff3b0}
-.btn{font:inherit;font-weight:800;text-transform:uppercase;border:3px solid var(--ink);background:var(--yellow);padding:9px 18px;cursor:pointer;margin-top:12px;box-shadow:3px 3px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-a{color:inherit}
-.ok{color:#0a7a2f;font-weight:700}.no{color:#b00020;font-weight:700}.todo{color:#666}
-td small{color:#555}
-footer{text-align:center;font-size:12px;color:#666;padding:26px 0 40px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.when{font-size:13px;color:var(--mute);margin-bottom:8px}
+.kv td:first-child{font-weight:700;width:190px;color:var(--mute)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:6px}
+.sb{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#0f1319;min-width:0}
+.sb.nextone{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
+.sb.isdone{opacity:.65}
+.sh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.sh .pill{margin-right:0}
+.sb .nx{font-size:16px;margin:4px 0 6px}
+.sb .kv td{font-size:13px}
+.sb .kv td:first-child{width:105px;font-size:12px}
+.rem{margin:10px 0 0;padding-left:20px;font-size:14px;color:#c4ccd6}.rem li{margin:5px 0}
+.hint{font-size:12px;color:var(--mute);margin:0 0 8px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:6px}
+.ch h2{margin:0}
+.last{font-size:13px;color:var(--mute)}
+.last b{color:var(--cy);font-size:15px}
+.last small{color:var(--mute)}
+select.as{font:inherit;font-size:12px;margin-top:6px;max-width:100%;background:#0a0c10;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.btn{font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:1px;border:0;background:var(--cy);color:#0a0c10;padding:10px 22px;border-radius:999px;cursor:pointer;margin-top:12px;box-shadow:0 0 18px rgba(56,225,255,.3)}
+.btn:active{transform:scale(.97)}
+a{color:var(--cy)}
+tr.now td{background:rgba(56,225,255,.08)}
+tr.ph td{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--cy);padding-top:14px;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;color:#0a0c10}
+.b-sc{background:#5b8def}.b-te{background:var(--amber)}.b-ga{background:var(--cy)}
+.ok{color:var(--lime);font-weight:700}.no{color:var(--pink);font-weight:700}.todo{color:var(--mute)}
+td small{color:var(--mute)}
+#tip{position:fixed;pointer-events:none;background:#1c232d;border:1px solid var(--cy);color:var(--ink);padding:7px 10px;font-size:12px;border-radius:8px;display:none;z-index:9;max-width:240px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:26px 0 40px}
+@media(max-width:520px){.kv td:first-child{width:110px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="top">
-  <div><h1 id="title">Corsa</h1><div class="sub" id="upd"></div></div>
-  <div class="count" id="count" style="display:none"><b id="days">0</b><span id="racename"></span></div>
+  <div><h1 id="title"></h1><div class="sub" id="goalline"></div><div class="sub" id="upd"></div></div>
+  <svg width="124" height="124" viewBox="0 0 124 124" aria-label="giorni alla gara">
+    <circle cx="62" cy="62" r="50" fill="none" stroke="#232a33" stroke-width="9"/>
+    <circle id="ringp" cx="62" cy="62" r="50" fill="none" stroke="#38e1ff" stroke-width="9" stroke-linecap="round" transform="rotate(-90 62 62)" stroke-dasharray="0 314"/>
+    <text id="ringn" x="62" y="66" text-anchor="middle" font-size="32" font-weight="700" fill="#e6edf3">-</text>
+    <text x="62" y="86" text-anchor="middle" font-size="10" letter-spacing="2" fill="#8b96a5">GIORNI</text>
+  </svg>
 </div></div></header>
 <div class="wrap">
   <div class="bar" id="bar"></div>
   <div class="kpis" id="kpis"></div>
   <div class="grid">
     <div class="card main" id="knext"></div>
-    <div class="card main"><h2>Frequenza cardiaca nelle corse</h2><div class="leg" id="l1"></div><div id="c1"></div></div>
-    <div class="card"><h2>Frequenza cardiaca a riposo</h2><div class="leg" id="l2"></div><div id="c2"></div></div>
-    <div class="card"><h2>Km per settimana</h2><div class="leg" id="l3"></div><div id="c3"></div></div>
-    <div class="card"><h2>Passo medio (min/km)</h2><div class="leg" id="l4"></div><div id="c4"></div></div>
-    <div class="card" id="k5"><h2>HRV</h2><div class="leg" id="l5"></div><div id="c5"></div></div>
-    <div class="card" id="k6"><h2>Sonno (ore)</h2><div class="leg" id="l6"></div><div id="c6"></div></div>
-    <div class="card" id="k8"><h2>VO2 max</h2><div class="leg" id="l8"></div><div id="c8"></div></div>
-    <div class="card" id="k7"><h2>Peso (kg)</h2><div class="leg" id="l7"></div><div id="c7"></div></div>
+    <div class="card main"><div class="ch"><h2>Frequenza cardiaca nelle corse</h2><div class="last" id="t1"></div></div><div class="leg" id="l1"></div><div id="c1"></div></div>
+    <div class="card"><div class="ch"><h2>Frequenza cardiaca a riposo</h2><div class="last" id="t2"></div></div><div class="leg" id="l2"></div><div id="c2"></div></div>
+    <div class="card"><div class="ch"><h2>Km per settimana</h2><div class="last" id="t3"></div></div><div class="leg" id="l3"></div><div id="c3"></div></div>
+    <div class="card"><div class="ch"><h2>Passo medio (min/km)</h2><div class="last" id="t4"></div></div><div class="leg" id="l4"></div><div id="c4"></div></div>
+    <div class="card"><div class="ch"><h2>VO2 max</h2><div class="last" id="t8"></div></div><div class="leg" id="l8"></div><div id="c8"></div></div>
+    <div class="card" id="k5"><div class="ch"><h2>HRV</h2><div class="last" id="t5"></div></div><div class="leg" id="l5"></div><div id="c5"></div></div>
+    <div class="card" id="k6"><div class="ch"><h2>Sonno (ore)</h2><div class="last" id="t6"></div></div><div class="leg" id="l6"></div><div id="c6"></div></div>
+    <div class="card" id="k7"><div class="ch"><h2>Peso (kg)</h2><div class="last" id="t7"></div></div><div class="leg" id="l7"></div><div id="c7"></div></div>
     <div class="card main" id="kplan"></div>
     <div class="card main" id="kpaces"></div>
-    <div class="card main"><h2>Ultime corse</h2><div class="tw" id="tbl"></div></div>
+    <div class="card main"><h2>Corse dall'inizio del piano</h2><div class="tw" id="tbl"></div></div>
   </div>
   <footer>Dati Garmin Personal API &middot; solo lettura</footer>
 </div>
 <div id="tip"></div>
 <script>
-const D={"runs": [{"d": "2026-09-30", "name": "Castagnole delle Lanze Corsa", "km": 5.05, "min": 29.3, "pace": 5.806, "hr": 134.0, "max": 175.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-03", "name": "Castagnole delle Lanze Corsa", "km": 5.01, "min": 31.9, "pace": 6.357, "hr": 122.0, "max": 148.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-08", "name": "Castagnole delle Lanze Corsa", "km": 6.0, "min": 40.7, "pace": 6.786, "hr": 153.0, "max": 195.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-10", "name": "Castagnole delle Lanze - Allenamento week 1", "km": 6.77, "min": 45.3, "pace": 6.694, "hr": 164.0, "max": 195.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-14", "name": "Corsa su tapis roulant", "km": 7.1, "min": 44.6, "pace": 6.279, "hr": 112.0, "max": 130.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-17", "name": "Castagnole delle Lanze - Allenamento week 2", "km": 7.35, "min": 46.5, "pace": 6.322, "hr": 136.0, "max": 184.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-21", "name": "Castagnole delle Lanze Corsa", "km": 5.02, "min": 33.6, "pace": 6.689, "hr": 155.0, "max": 189.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-24", "name": "Castagnole delle Lanze Corsa", "km": 7.01, "min": 43.7, "pace": 6.234, "hr": 137.0, "max": 162.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-26", "name": "Castagnole delle Lanze - Allenamento_1", "km": 6.13, "min": 37.0, "pace": 6.031, "hr": 130.0, "max": 155.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-10-31", "name": "Castagnole delle Lanze Corsa", "km": 10.03, "min": 60.7, "pace": 6.057, "hr": 142.0, "max": 191.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-11-02", "name": "Torino Corsa", "km": 6.03, "min": 35.1, "pace": 5.826, "hr": 141.0, "max": 165.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-11-08", "name": "Corsa su tapis roulant", "km": 6.7, "min": 40.2, "pace": 5.998, "hr": 140.0, "max": 188.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-11-11", "name": "Castagnole delle Lanze - Allenamento di corsa", "km": 8.21, "min": 50.1, "pace": 6.102, "hr": 168.0, "max": 191.0, "temp": null, "wx": "", "twatch": null}, {"d": "2026-11-14", "name": "Santo Stefano Belbo Corsa", "km": 5.41, "min": 34.2, "pace": 6.328, "hr": 137.0, "max": 182.0, "temp": null, "wx": "", "twatch": null}], "rest": [{"d": "2026-09-29", "v": 59.0}, {"d": "2026-09-30", "v": 48.0}, {"d": "2026-10-01", "v": 48.0}, {"d": "2026-10-02", "v": 46.0}, {"d": "2026-10-03", "v": 47.0}, {"d": "2026-10-04", "v": 48.0}, {"d": "2026-10-05", "v": 53.0}, {"d": "2026-10-06", "v": 48.0}, {"d": "2026-10-07", "v": 46.0}, {"d": "2026-10-08", "v": 46.0}, {"d": "2026-10-09", "v": 50.0}, {"d": "2026-10-10", "v": 51.0}, {"d": "2026-10-11", "v": 53.0}, {"d": "2026-10-12", "v": 48.0}, {"d": "2026-10-13", "v": 46.0}, {"d": "2026-10-14", "v": 48.0}, {"d": "2026-10-15", "v": 50.0}, {"d": "2026-10-16", "v": 51.0}, {"d": "2026-10-17", "v": 53.0}, {"d": "2026-10-18", "v": 55.0}, {"d": "2026-10-19", "v": 52.0}, {"d": "2026-10-20", "v": 52.0}, {"d": "2026-10-21", "v": 51.0}, {"d": "2026-10-22", "v": 53.0}, {"d": "2026-10-23", "v": 50.0}, {"d": "2026-10-24", "v": 53.0}, {"d": "2026-10-25", "v": 48.0}, {"d": "2026-10-26", "v": 51.0}, {"d": "2026-10-27", "v": 49.0}, {"d": "2026-10-28", "v": 50.0}, {"d": "2026-10-29", "v": 51.0}, {"d": "2026-10-30", "v": 51.0}, {"d": "2026-10-31", "v": 48.0}, {"d": "2026-11-01", "v": 54.0}, {"d": "2026-11-02", "v": 46.0}, {"d": "2026-11-03", "v": 51.0}, {"d": "2026-11-04", "v": 52.0}, {"d": "2026-11-05", "v": 52.0}, {"d": "2026-11-06", "v": 51.0}, {"d": "2026-11-07", "v": 51.0}, {"d": "2026-11-08", "v": 53.0}, {"d": "2026-11-09", "v": 52.0}, {"d": "2026-11-10", "v": 50.0}, {"d": "2026-11-11", "v": 49.0}, {"d": "2026-11-12", "v": 55.0}, {"d": "2026-11-13", "v": 51.0}, {"d": "2026-11-14", "v": 56.0}, {"d": "2026-11-15", "v": 56.0}, {"d": "2026-11-16", "v": 54.0}], "hrv": [{"d": "2026-09-30", "night": 49.0, "week": null}, {"d": "2026-10-01", "night": 44.0, "week": null}, {"d": "2026-10-02", "night": 53.0, "week": null}, {"d": "2026-10-03", "night": 51.0, "week": 49.0}, {"d": "2026-10-04", "night": 45.0, "week": 48.0}, {"d": "2026-10-05", "night": 38.0, "week": 46.0}, {"d": "2026-10-06", "night": 48.0, "week": 47.0}, {"d": "2026-10-07", "night": 50.0, "week": 47.0}, {"d": "2026-10-08", "night": 48.0, "week": 47.0}, {"d": "2026-10-09", "night": 40.0, "week": 46.0}, {"d": "2026-10-10", "night": 43.0, "week": 45.0}, {"d": "2026-10-11", "night": 45.0, "week": 45.0}, {"d": "2026-10-12", "night": 45.0, "week": 46.0}, {"d": "2026-10-13", "night": 49.0, "week": 46.0}, {"d": "2026-10-14", "night": 47.0, "week": 46.0}, {"d": "2026-10-15", "night": 40.0, "week": 44.0}, {"d": "2026-10-16", "night": 42.0, "week": 45.0}, {"d": "2026-10-17", "night": 55.0, "week": 46.0}, {"d": "2026-10-18", "night": 40.0, "week": 45.0}, {"d": "2026-10-19", "night": 42.0, "week": 45.0}, {"d": "2026-10-20", "night": 43.0, "week": 44.0}, {"d": "2026-10-21", "night": 43.0, "week": 43.0}, {"d": "2026-10-22", "night": 37.0, "week": 43.0}, {"d": "2026-10-23", "night": 46.0, "week": 43.0}, {"d": "2026-10-24", "night": 46.0, "week": 42.0}, {"d": "2026-10-25", "night": 45.0, "week": 43.0}, {"d": "2026-10-26", "night": 50.0, "week": 44.0}, {"d": "2026-10-27", "night": 50.0, "week": 45.0}, {"d": "2026-10-28", "night": 45.0, "week": 45.0}, {"d": "2026-10-29", "night": 41.0, "week": 46.0}, {"d": "2026-10-30", "night": 50.0, "week": 47.0}, {"d": "2026-10-31", "night": 48.0, "week": 47.0}, {"d": "2026-11-01", "night": null, "week": 47.0}, {"d": "2026-11-02", "night": 52.0, "week": 47.0}, {"d": "2026-11-03", "night": 45.0, "week": 47.0}, {"d": "2026-11-04", "night": 49.0, "week": 47.0}, {"d": "2026-11-05", "night": 44.0, "week": 48.0}, {"d": "2026-11-06", "night": 41.0, "week": 46.0}, {"d": "2026-11-07", "night": 40.0, "week": 45.0}, {"d": "2026-11-08", "night": 45.0, "week": 45.0}, {"d": "2026-11-09", "night": 38.0, "week": 43.0}, {"d": "2026-11-10", "night": 49.0, "week": 44.0}, {"d": "2026-11-11", "night": 44.0, "week": 43.0}, {"d": "2026-11-12", "night": 37.0, "week": 42.0}, {"d": "2026-11-13", "night": 43.0, "week": 42.0}, {"d": "2026-11-14", "night": 33.0, "week": 41.0}, {"d": "2026-11-15", "night": 33.0, "week": 39.0}, {"d": "2026-11-16", "night": 37.0, "week": 39.0}], "sleep": [{"d": "2026-09-30", "h": 6.0}, {"d": "2026-10-01", "h": 6.98}, {"d": "2026-10-02", "h": 7.62}, {"d": "2026-10-03", "h": 7.23}, {"d": "2026-10-04", "h": 6.75}, {"d": "2026-10-05", "h": 6.81}, {"d": "2026-10-06", "h": 9.06}, {"d": "2026-10-07", "h": 7.71}, {"d": "2026-10-08", "h": 7.28}, {"d": "2026-10-09", "h": 8.1}, {"d": "2026-10-10", "h": 7.46}, {"d": "2026-10-11", "h": 5.45}, {"d": "2026-10-12", "h": 7.98}, {"d": "2026-10-13", "h": 8.68}, {"d": "2026-10-14", "h": 8.37}, {"d": "2026-10-15", "h": 6.93}, {"d": "2026-10-16", "h": 8.3}, {"d": "2026-10-17", "h": 7.25}, {"d": "2026-10-18", "h": 6.93}, {"d": "2026-10-19", "h": 6.8}, {"d": "2026-10-20", "h": 8.77}, {"d": "2026-10-21", "h": 8.32}, {"d": "2026-10-22", "h": 9.08}, {"d": "2026-10-23", "h": 8.58}, {"d": "2026-10-24", "h": 6.65}, {"d": "2026-10-25", "h": 7.28}, {"d": "2026-10-26", "h": 6.58}, {"d": "2026-10-27", "h": 8.38}, {"d": "2026-10-28", "h": 6.98}, {"d": "2026-10-29", "h": 8.53}, {"d": "2026-10-30", "h": 7.2}, {"d": "2026-10-31", "h": 8.1}, {"d": "2026-11-02", "h": 9.57}, {"d": "2026-11-03", "h": 7.98}, {"d": "2026-11-04", "h": 6.8}, {"d": "2026-11-05", "h": 7.68}, {"d": "2026-11-06", "h": 7.6}, {"d": "2026-11-07", "h": 7.43}, {"d": "2026-11-08", "h": 6.58}, {"d": "2026-11-09", "h": 8.65}, {"d": "2026-11-10", "h": 7.83}, {"d": "2026-11-11", "h": 7.87}, {"d": "2026-11-12", "h": 7.5}, {"d": "2026-11-13", "h": 8.9}, {"d": "2026-11-14", "h": 5.55}, {"d": "2026-11-15", "h": 7.38}, {"d": "2026-11-16", "h": 7.66}], "weight": [{"d": "2026-09-29", "kg": 74.0}, {"d": "2026-10-31", "kg": 76.0}], "today": "2026-11-16", "pulled": "2026-11-16 16:10", "race": {"name": "Mezza maratona", "date": ""}, "goal": 110, "planStart": "2026-11-09", "done": ["1A", "1B"], "paceRef": 328, "vo2": [{"d": "2026-09-30", "v": 52.9}, {"d": "2026-10-03", "v": 53.6}, {"d": "2026-10-08", "v": 52.8}, {"d": "2026-10-10", "v": 52.2}, {"d": "2026-10-17", "v": 53.0}, {"d": "2026-10-21", "v": 52.3}, {"d": "2026-10-24", "v": 53.6}, {"d": "2026-10-26", "v": 53.6}, {"d": "2026-10-31", "v": 51.8}, {"d": "2026-11-02", "v": 52.2}, {"d": "2026-11-11", "v": 51.8}, {"d": "2026-11-14", "v": 51.6}], "plan": [{"w": 1, "phase": "Costruzione", "a": "10 x 2' forte / 2' lento", "akm": 9.77, "akind": "fartlek", "blo": 12, "bhi": 12}, {"w": 2, "phase": "Costruzione", "a": "6 x 3' forte / 2' lento", "akm": 8.24, "akind": "fartlek", "blo": 14, "bhi": 14}, {"w": 3, "phase": "Costruzione", "a": "5 x 1.000 m Z4 / 3' recupero", "akm": 10.1, "akind": "z4", "blo": 15, "bhi": 15}, {"w": 4, "phase": "Sviluppo", "a": "8 x 400 m Z4 / 2' recupero", "akm": 8.58, "akind": "z4", "blo": 12, "bhi": 12}, {"w": 5, "phase": "Sviluppo", "a": "6 x 1.000 m Z4 / 2'30'' recupero", "akm": 11.17, "akind": "z4", "blo": 16, "bhi": 16}, {"w": 6, "phase": "Sviluppo", "a": "5 x 4' forte / 2' lento", "akm": 8.34, "akind": "fartlek", "blo": 17, "bhi": 17}, {"w": 7, "phase": "Specifica", "a": "4 x 1.200 m Z4 / 3' recupero", "akm": 9.47, "akind": "z4", "blo": 18, "bhi": 18}, {"w": 8, "phase": "Specifica", "a": "3 x 2.000 m Z3-Z4 / 3' recupero", "akm": 10.24, "akind": "z3z4", "blo": 19, "bhi": 20}, {"w": 9, "phase": "Scarico", "a": "4 x 800 m Z4 / 2'30'' recupero", "akm": 7.66, "akind": "z4", "blo": 14, "bhi": 14}, {"w": 10, "phase": "Gara", "a": "25' facili + 4 allunghi da 20''", "akm": 4.0, "akind": "attivazione", "blo": 21.1, "bhi": 21.1}]};
+const D={"runs": [{"id": "24556511718", "d": "2026-09-30", "name": "Castagnole delle Lanze Corsa", "km": 5.05, "min": 29.3, "pace": 5.806, "hr": 134.0, "max": 175.0, "temp": null, "wx": "", "twatch": null}, {"id": "24587446328", "d": "2026-10-03", "name": "Castagnole delle Lanze Corsa", "km": 5.01, "min": 31.9, "pace": 6.357, "hr": 122.0, "max": 148.0, "temp": null, "wx": "", "twatch": null}, {"id": "24652232515", "d": "2026-10-08", "name": "Castagnole delle Lanze Corsa", "km": 6.0, "min": 40.7, "pace": 6.786, "hr": 153.0, "max": 195.0, "temp": null, "wx": "", "twatch": null}, {"id": "24676115076", "d": "2026-10-10", "name": "Castagnole delle Lanze - Allenamento week 1", "km": 6.77, "min": 45.3, "pace": 6.694, "hr": 164.0, "max": 195.0, "temp": null, "wx": "", "twatch": null}, {"id": "24724199724", "d": "2026-10-14", "name": "Corsa su tapis roulant", "km": 7.1, "min": 44.6, "pace": 6.279, "hr": 112.0, "max": 130.0, "temp": null, "wx": "", "twatch": null}, {"id": "24757124291", "d": "2026-10-17", "name": "Castagnole delle Lanze - Allenamento week 2", "km": 7.35, "min": 46.5, "pace": 6.322, "hr": 136.0, "max": 184.0, "temp": null, "wx": "", "twatch": null}, {"id": "24800399891", "d": "2026-10-21", "name": "Castagnole delle Lanze Corsa", "km": 5.02, "min": 33.6, "pace": 6.689, "hr": 155.0, "max": 189.0, "temp": null, "wx": "", "twatch": null}, {"id": "24837601063", "d": "2026-10-24", "name": "Castagnole delle Lanze Corsa", "km": 7.01, "min": 43.7, "pace": 6.234, "hr": 137.0, "max": 162.0, "temp": null, "wx": "", "twatch": null}, {"id": "24854212517", "d": "2026-10-26", "name": "Castagnole delle Lanze - Allenamento_1", "km": 6.13, "min": 37.0, "pace": 6.031, "hr": 130.0, "max": 155.0, "temp": null, "wx": "", "twatch": null}, {"id": "24913449472", "d": "2026-10-31", "name": "Castagnole delle Lanze Corsa", "km": 10.03, "min": 60.7, "pace": 6.057, "hr": 142.0, "max": 191.0, "temp": null, "wx": "", "twatch": null}, {"id": "24938983630", "d": "2026-11-02", "name": "Torino Corsa", "km": 6.03, "min": 35.1, "pace": 5.826, "hr": 141.0, "max": 165.0, "temp": null, "wx": "", "twatch": null}, {"id": "25008137147", "d": "2026-11-08", "name": "Corsa su tapis roulant", "km": 6.7, "min": 40.2, "pace": 5.998, "hr": 140.0, "max": 188.0, "temp": null, "wx": "", "twatch": null}, {"id": "25044870873", "d": "2026-11-11", "name": "Castagnole delle Lanze - Allenamento di corsa", "km": 8.21, "min": 50.1, "pace": 6.102, "hr": 168.0, "max": 191.0, "temp": null, "wx": "", "twatch": null}, {"id": "25079447760", "d": "2026-11-14", "name": "Santo Stefano Belbo Corsa", "km": 5.41, "min": 34.2, "pace": 6.328, "hr": 137.0, "max": 182.0, "temp": null, "wx": "", "twatch": null}, {"id": "25120609268", "d": "2026-11-18", "name": "Castagnole delle Lanze - Week2(1)", "km": 6.01, "min": 35.5, "pace": 5.905, "hr": 172.0, "max": 191.0, "temp": null, "wx": "", "twatch": null}, {"id": "25237353099", "d": "2026-11-29", "name": "Castagnole delle Lanze Corsa", "km": 10.02, "min": 59.6, "pace": 5.943, "hr": 172.0, "max": 191.0, "temp": null, "wx": "", "twatch": null}, {"id": "25269446419", "d": "2026-12-02", "name": "Castagnole delle Lanze - 8x400", "km": 5.24, "min": 29.0, "pace": 5.538, "hr": 164.0, "max": 188.0, "temp": null, "wx": "", "twatch": null}, {"id": "25301090226", "d": "2026-12-05", "name": "Castagnole delle Lanze Corsa", "km": 7.02, "min": 44.2, "pace": 6.296, "hr": 163.0, "max": 180.0, "temp": null, "wx": "", "twatch": null}, {"id": "25331926519", "d": "2026-12-08", "name": "Castagnole delle Lanze Corsa", "km": 8.1, "min": 49.5, "pace": 6.11, "hr": 170.0, "max": 187.0, "temp": null, "wx": "", "twatch": null}, {"id": "25343212867", "d": "2026-12-09", "name": "Castagnole delle Lanze Corsa", "km": 5.03, "min": 32.8, "pace": 6.516, "hr": 161.0, "max": 176.0, "temp": null, "wx": "", "twatch": null}, {"id": "25380606375", "d": "2026-12-13", "name": "Castagnole delle Lanze - 1' rec 1'30\"", "km": 5.54, "min": 33.5, "pace": 6.055, "hr": 155.0, "max": 188.0, "temp": null, "wx": "", "twatch": null}], "rest": [{"d": "2026-09-29", "v": 59.0}, {"d": "2026-09-30", "v": 48.0}, {"d": "2026-10-01", "v": 48.0}, {"d": "2026-10-02", "v": 46.0}, {"d": "2026-10-03", "v": 47.0}, {"d": "2026-10-04", "v": 48.0}, {"d": "2026-10-05", "v": 53.0}, {"d": "2026-10-06", "v": 48.0}, {"d": "2026-10-07", "v": 46.0}, {"d": "2026-10-08", "v": 46.0}, {"d": "2026-10-09", "v": 50.0}, {"d": "2026-10-10", "v": 51.0}, {"d": "2026-10-11", "v": 53.0}, {"d": "2026-10-12", "v": 48.0}, {"d": "2026-10-13", "v": 46.0}, {"d": "2026-10-14", "v": 48.0}, {"d": "2026-10-15", "v": 50.0}, {"d": "2026-10-16", "v": 51.0}, {"d": "2026-10-17", "v": 53.0}, {"d": "2026-10-18", "v": 55.0}, {"d": "2026-10-19", "v": 52.0}, {"d": "2026-10-20", "v": 52.0}, {"d": "2026-10-21", "v": 51.0}, {"d": "2026-10-22", "v": 53.0}, {"d": "2026-10-23", "v": 50.0}, {"d": "2026-10-24", "v": 53.0}, {"d": "2026-10-25", "v": 48.0}, {"d": "2026-10-26", "v": 51.0}, {"d": "2026-10-27", "v": 49.0}, {"d": "2026-10-28", "v": 50.0}, {"d": "2026-10-29", "v": 51.0}, {"d": "2026-10-30", "v": 51.0}, {"d": "2026-10-31", "v": 48.0}, {"d": "2026-11-01", "v": 54.0}, {"d": "2026-11-02", "v": 46.0}, {"d": "2026-11-03", "v": 51.0}, {"d": "2026-11-04", "v": 52.0}, {"d": "2026-11-05", "v": 52.0}, {"d": "2026-11-06", "v": 51.0}, {"d": "2026-11-07", "v": 51.0}, {"d": "2026-11-08", "v": 53.0}, {"d": "2026-11-09", "v": 52.0}, {"d": "2026-11-10", "v": 50.0}, {"d": "2026-11-11", "v": 49.0}, {"d": "2026-11-12", "v": 55.0}, {"d": "2026-11-13", "v": 51.0}, {"d": "2026-11-14", "v": 56.0}, {"d": "2026-11-15", "v": 56.0}, {"d": "2026-11-16", "v": 54.0}, {"d": "2026-11-17", "v": 51.0}, {"d": "2026-11-18", "v": 52.0}, {"d": "2026-11-19", "v": 56.0}, {"d": "2026-11-20", "v": 56.0}, {"d": "2026-11-21", "v": 52.0}, {"d": "2026-11-22", "v": 50.0}, {"d": "2026-11-23", "v": 51.0}, {"d": "2026-11-24", "v": 49.0}, {"d": "2026-11-25", "v": 49.0}, {"d": "2026-11-26", "v": 56.0}, {"d": "2026-11-27", "v": 54.0}, {"d": "2026-11-28", "v": 51.0}, {"d": "2026-11-29", "v": 50.0}, {"d": "2026-11-30", "v": 55.0}, {"d": "2026-12-01", "v": 49.0}, {"d": "2026-12-02", "v": 51.0}, {"d": "2026-12-03", "v": 51.0}, {"d": "2026-12-04", "v": 55.0}, {"d": "2026-12-05", "v": 56.0}, {"d": "2026-12-06", "v": 54.0}, {"d": "2026-12-07", "v": 54.0}, {"d": "2026-12-08", "v": 51.0}, {"d": "2026-12-09", "v": 53.0}, {"d": "2026-12-10", "v": 53.0}, {"d": "2026-12-11", "v": 54.0}, {"d": "2026-12-12", "v": 54.0}, {"d": "2026-12-13", "v": 51.0}], "hrv": [{"d": "2026-09-30", "night": 49.0, "week": null}, {"d": "2026-10-01", "night": 44.0, "week": null}, {"d": "2026-10-02", "night": 53.0, "week": null}, {"d": "2026-10-03", "night": 51.0, "week": 49.0}, {"d": "2026-10-04", "night": 45.0, "week": 48.0}, {"d": "2026-10-05", "night": 38.0, "week": 46.0}, {"d": "2026-10-06", "night": 48.0, "week": 47.0}, {"d": "2026-10-07", "night": 50.0, "week": 47.0}, {"d": "2026-10-08", "night": 48.0, "week": 47.0}, {"d": "2026-10-09", "night": 40.0, "week": 46.0}, {"d": "2026-10-10", "night": 43.0, "week": 45.0}, {"d": "2026-10-11", "night": 45.0, "week": 45.0}, {"d": "2026-10-12", "night": 45.0, "week": 46.0}, {"d": "2026-10-13", "night": 49.0, "week": 46.0}, {"d": "2026-10-14", "night": 47.0, "week": 46.0}, {"d": "2026-10-15", "night": 40.0, "week": 44.0}, {"d": "2026-10-16", "night": 42.0, "week": 45.0}, {"d": "2026-10-17", "night": 55.0, "week": 46.0}, {"d": "2026-10-18", "night": 40.0, "week": 45.0}, {"d": "2026-10-19", "night": 42.0, "week": 45.0}, {"d": "2026-10-20", "night": 43.0, "week": 44.0}, {"d": "2026-10-21", "night": 43.0, "week": 43.0}, {"d": "2026-10-22", "night": 37.0, "week": 43.0}, {"d": "2026-10-23", "night": 46.0, "week": 43.0}, {"d": "2026-10-24", "night": 46.0, "week": 42.0}, {"d": "2026-10-25", "night": 45.0, "week": 43.0}, {"d": "2026-10-26", "night": 50.0, "week": 44.0}, {"d": "2026-10-27", "night": 50.0, "week": 45.0}, {"d": "2026-10-28", "night": 45.0, "week": 45.0}, {"d": "2026-10-29", "night": 41.0, "week": 46.0}, {"d": "2026-10-30", "night": 50.0, "week": 47.0}, {"d": "2026-10-31", "night": 48.0, "week": 47.0}, {"d": "2026-11-01", "night": null, "week": 47.0}, {"d": "2026-11-02", "night": 52.0, "week": 47.0}, {"d": "2026-11-03", "night": 45.0, "week": 47.0}, {"d": "2026-11-04", "night": 49.0, "week": 47.0}, {"d": "2026-11-05", "night": 44.0, "week": 48.0}, {"d": "2026-11-06", "night": 41.0, "week": 46.0}, {"d": "2026-11-07", "night": 40.0, "week": 45.0}, {"d": "2026-11-08", "night": 45.0, "week": 45.0}, {"d": "2026-11-09", "night": 38.0, "week": 43.0}, {"d": "2026-11-10", "night": 49.0, "week": 44.0}, {"d": "2026-11-11", "night": 44.0, "week": 43.0}, {"d": "2026-11-12", "night": 37.0, "week": 42.0}, {"d": "2026-11-13", "night": 43.0, "week": 42.0}, {"d": "2026-11-14", "night": 33.0, "week": 41.0}, {"d": "2026-11-15", "night": 33.0, "week": 39.0}, {"d": "2026-11-16", "night": 37.0, "week": 39.0}, {"d": "2026-11-17", "night": 43.0, "week": 38.0}, {"d": "2026-11-18", "night": 40.0, "week": 38.0}, {"d": "2026-11-19", "night": 40.0, "week": 38.0}, {"d": "2026-11-20", "night": 41.0, "week": 38.0}, {"d": "2026-11-21", "night": 45.0, "week": 40.0}, {"d": "2026-11-22", "night": 44.0, "week": 42.0}, {"d": "2026-11-23", "night": 42.0, "week": 42.0}, {"d": "2026-11-24", "night": 41.0, "week": 42.0}, {"d": "2026-11-25", "night": 46.0, "week": 43.0}, {"d": "2026-11-26", "night": 37.0, "week": 42.0}, {"d": "2026-11-27", "night": 49.0, "week": 44.0}, {"d": "2026-11-28", "night": 45.0, "week": 43.0}, {"d": "2026-11-29", "night": 55.0, "week": 45.0}, {"d": "2026-11-30", "night": 40.0, "week": 44.0}, {"d": "2026-12-01", "night": 53.0, "week": 46.0}, {"d": "2026-12-02", "night": 43.0, "week": 45.0}, {"d": "2026-12-03", "night": 43.0, "week": 46.0}, {"d": "2026-12-04", "night": 35.0, "week": 44.0}, {"d": "2026-12-05", "night": null, "week": 44.0}, {"d": "2026-12-06", "night": 37.0, "week": 41.0}, {"d": "2026-12-07", "night": 40.0, "week": 41.0}, {"d": "2026-12-08", "night": 42.0, "week": 40.0}, {"d": "2026-12-09", "night": 42.0, "week": 40.0}, {"d": "2026-12-10", "night": 42.0, "week": 40.0}, {"d": "2026-12-11", "night": 40.0, "week": 41.0}, {"d": "2026-12-12", "night": null, "week": 41.0}, {"d": "2026-12-13", "night": 46.0, "week": 42.0}], "sleep": [{"d": "2026-09-30", "h": 6.0}, {"d": "2026-10-01", "h": 6.98}, {"d": "2026-10-02", "h": 7.62}, {"d": "2026-10-03", "h": 7.23}, {"d": "2026-10-04", "h": 6.75}, {"d": "2026-10-05", "h": 6.81}, {"d": "2026-10-06", "h": 9.06}, {"d": "2026-10-07", "h": 7.71}, {"d": "2026-10-08", "h": 7.28}, {"d": "2026-10-09", "h": 8.1}, {"d": "2026-10-10", "h": 7.46}, {"d": "2026-10-11", "h": 5.45}, {"d": "2026-10-12", "h": 7.98}, {"d": "2026-10-13", "h": 8.68}, {"d": "2026-10-14", "h": 8.37}, {"d": "2026-10-15", "h": 6.93}, {"d": "2026-10-16", "h": 8.3}, {"d": "2026-10-17", "h": 7.25}, {"d": "2026-10-18", "h": 6.93}, {"d": "2026-10-19", "h": 6.8}, {"d": "2026-10-20", "h": 8.77}, {"d": "2026-10-21", "h": 8.32}, {"d": "2026-10-22", "h": 9.08}, {"d": "2026-10-23", "h": 8.58}, {"d": "2026-10-24", "h": 6.65}, {"d": "2026-10-25", "h": 7.28}, {"d": "2026-10-26", "h": 6.58}, {"d": "2026-10-27", "h": 8.38}, {"d": "2026-10-28", "h": 6.98}, {"d": "2026-10-29", "h": 8.53}, {"d": "2026-10-30", "h": 7.2}, {"d": "2026-10-31", "h": 8.1}, {"d": "2026-11-02", "h": 9.57}, {"d": "2026-11-03", "h": 7.98}, {"d": "2026-11-04", "h": 6.8}, {"d": "2026-11-05", "h": 7.68}, {"d": "2026-11-06", "h": 7.6}, {"d": "2026-11-07", "h": 7.43}, {"d": "2026-11-08", "h": 6.58}, {"d": "2026-11-09", "h": 8.65}, {"d": "2026-11-10", "h": 7.83}, {"d": "2026-11-11", "h": 7.87}, {"d": "2026-11-12", "h": 7.5}, {"d": "2026-11-13", "h": 8.9}, {"d": "2026-11-14", "h": 5.55}, {"d": "2026-11-15", "h": 7.38}, {"d": "2026-11-16", "h": 7.66}, {"d": "2026-11-17", "h": 7.77}, {"d": "2026-11-18", "h": 7.79}, {"d": "2026-11-19", "h": 7.15}, {"d": "2026-11-20", "h": 6.32}, {"d": "2026-11-21", "h": 7.97}, {"d": "2026-11-22", "h": 8.6}, {"d": "2026-11-23", "h": 7.38}, {"d": "2026-11-24", "h": 8.17}, {"d": "2026-11-25", "h": 6.23}, {"d": "2026-11-26", "h": 8.08}, {"d": "2026-11-27", "h": 8.47}, {"d": "2026-11-28", "h": 6.52}, {"d": "2026-11-29", "h": 8.4}, {"d": "2026-11-30", "h": 7.01}, {"d": "2026-12-01", "h": 8.45}, {"d": "2026-12-02", "h": 7.22}, {"d": "2026-12-03", "h": 7.82}, {"d": "2026-12-04", "h": 4.57}, {"d": "2026-12-06", "h": 6.18}, {"d": "2026-12-07", "h": 5.85}, {"d": "2026-12-08", "h": 7.77}, {"d": "2026-12-09", "h": 7.76}, {"d": "2026-12-10", "h": 8.03}, {"d": "2026-12-11", "h": 8.17}, {"d": "2026-12-13", "h": 8.15}], "weight": [{"d": "2026-09-29", "kg": 74.0}, {"d": "2026-10-31", "kg": 76.0}, {"d": "2026-12-10", "kg": 78.0}], "vo2": [{"d": "2026-09-30", "v": 52.9}, {"d": "2026-10-03", "v": 53.6}, {"d": "2026-10-08", "v": 52.8}, {"d": "2026-10-10", "v": 52.2}, {"d": "2026-10-17", "v": 53.0}, {"d": "2026-10-21", "v": 52.3}, {"d": "2026-10-24", "v": 53.6}, {"d": "2026-10-26", "v": 53.6}, {"d": "2026-10-31", "v": 51.8}, {"d": "2026-11-02", "v": 52.2}, {"d": "2026-11-11", "v": 51.8}, {"d": "2026-11-14", "v": 51.6}, {"d": "2026-11-18", "v": 51.7}, {"d": "2026-11-29", "v": 51.9}, {"d": "2026-12-02", "v": 52.4}, {"d": "2026-12-05", "v": 52.2}, {"d": "2026-12-08", "v": 52.1}, {"d": "2026-12-09", "v": 52.0}, {"d": "2026-12-13", "v": 52.0}], "today": "2026-12-13", "pulled": "2026-12-13 13:57", "race": {"name": "10 km", "date": "2027-04-11"}, "raceKm": 10, "goalText": "47:30", "goalSec": 285, "thr": "4:43", "planStart": "2026-12-07", "done": [], "plan": [{"w": 1, "phase": "Fase 1: base", "flag": "", "q": "8 x 1' a 4:35, rec 1'30\"", "qk": "rip", "l": "8 km", "lkm": 8, "f": "5 km", "fkm": 5}, {"w": 2, "phase": "Fase 1: base", "flag": "", "q": "6 x 2' a 4:40, rec 1'30\"", "qk": "rip", "l": "9 km", "lkm": 9, "f": "5 km", "fkm": 5}, {"w": 3, "phase": "Fase 1: base", "flag": "", "q": "5 x 3' a 4:50, rec 1'30\"", "qk": "sog", "l": "10 km", "lkm": 10, "f": "6 km", "fkm": 6}, {"w": 4, "phase": "Fase 1: base", "flag": "scarico", "q": "4 x 2' a 4:40, rec 1'30\"", "qk": "rip", "l": "8 km", "lkm": 8, "f": "5 km", "fkm": 5}, {"w": 5, "phase": "Fase 2: soglia", "flag": "", "q": "3 x 6' a 4:48, rec 2'", "qk": "sog", "l": "10 km (ultimi 2 a 5:25)", "lkm": 10, "f": "5-6 km", "fkm": 5.5}, {"w": 6, "phase": "Fase 2: soglia", "flag": "", "q": "4 x 6' a 4:48, rec 1'30\"", "qk": "sog", "l": "11 km", "lkm": 11, "f": "6 km", "fkm": 6}, {"w": 7, "phase": "Fase 2: soglia", "flag": "", "q": "3 x 10' a 4:48, rec 2'", "qk": "sog", "l": "12 km", "lkm": 12, "f": "6 km", "fkm": 6}, {"w": 8, "phase": "Fase 2: soglia", "flag": "scarico", "q": "2 x 10' a 4:45, rec 2'", "qk": "sog", "l": "9 km", "lkm": 9, "f": "5 km", "fkm": 5}, {"w": 9, "phase": "Fase 2: soglia", "flag": "", "q": "4 x 8' a 4:45, rec 1'30\"", "qk": "sog", "l": "12 km (ultimi 3 a 5:05)", "lkm": 12, "f": "6 km", "fkm": 6}, {"w": 10, "phase": "Fase 2: soglia", "flag": "test", "q": "TEST 5 km a tutta", "qk": "test", "l": "10 km facile", "lkm": 10, "f": "5 km", "fkm": 5}, {"w": 11, "phase": "Fase 3: specifica", "flag": "", "q": "5 x 1000 m a 4:38, rec 2'", "qk": "rip", "l": "13 km", "lkm": 13, "f": "6 km", "fkm": 6}, {"w": 12, "phase": "Fase 3: specifica", "flag": "", "q": "4 x 1600 m a 4:45, rec 2'", "qk": "sog", "l": "13 km (ultimi 3 a 5:00)", "lkm": 13, "f": "6 km", "fkm": 6}, {"w": 13, "phase": "Fase 3: specifica", "flag": "scarico", "q": "4 x 1000 m a 4:35, rec 2'", "qk": "rip", "l": "10 km", "lkm": 10, "f": "5 km", "fkm": 5}, {"w": 14, "phase": "Fase 3: specifica", "flag": "", "q": "3 x 2400 m a 4:45, rec 2'30\"", "qk": "sog", "l": "14 km (ultimi 4 a 5:00)", "lkm": 14, "f": "6 km", "fkm": 6}, {"w": 15, "phase": "Fase 3: specifica", "flag": "", "q": "2 x 4 km a 4:45, rec 3'", "qk": "sog", "l": "12 km", "lkm": 12, "f": "5 km", "fkm": 5}, {"w": 16, "phase": "Fase 4: scarico finale", "flag": "", "q": "6 x 1000 m a 4:40, rec 1'30\"", "qk": "rip", "l": "12 km facile", "lkm": 12, "f": "5 km", "fkm": 5}, {"w": 17, "phase": "Fase 4: scarico finale", "flag": "", "q": "4 x 1000 m a 4:40, rec 2'", "qk": "rip", "l": "10 km facile", "lkm": 10, "f": "5 km", "fkm": 5}, {"w": 18, "phase": "Fase 4: scarico finale", "flag": "gara", "q": "2 x 1000 m a 4:45 + 4 allunghi (martedi o mercoledi)", "qk": "rip", "l": "Venerdi: 20' facili + 4 allunghi", "lkm": 3.5, "f": "GARA domenica 11 aprile", "fkm": 10}]};
 const MS=864e5;
 const NS="http://www.w3.org/2000/svg";
 const $=id=>document.getElementById(id);
@@ -90,18 +110,18 @@ const tms=d=>new Date(d+"T12:00:00").getTime();
 const pad2=n=>String(n).padStart(2,"0");
 const fmtD=t=>{const d=new Date(t);return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)};
 const fmtPace=m=>{if(m==null)return "-";const s=Math.round(m*60);return Math.floor(s/60)+":"+pad2(s%60)};
+const fmtPaceS=s=>{s=Math.round(s);return Math.floor(s/60)+":"+pad2(s%60)};
 const fmtDur=min=>{const s=Math.round(min*60),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+":"+pad2(m)+":"+pad2(x):m+":"+pad2(x)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const TODAY=tms(D.today);
-const HALF=21.0975,GOAL=D.goal,GOAL_SEC=GOAL*60/HALF;
-const goalPaceStr=Math.floor(GOAL_SEC/60)+":"+pad2(Math.floor(GOAL_SEC%60));
-const fmtPaceS=s=>{s=Math.round(s);return Math.floor(s/60)+":"+pad2(s%60)};
-// passo di riferimento (secondi al km) da cui si calcolano i passi della tabella
-const PACE_REF=D.paceRef;
-// differenze in secondi al km rispetto al passo di riferimento (valori negativi = piu veloci)
-const PACES={rec:[75,105],easy:[45,75],thr:[-15,-5],repL:[-30,-20],repS:[-45,-35]};
-const rng=k=>fmtPaceS(PACE_REF+PACES[k][0])+"-"+fmtPaceS(PACE_REF+PACES[k][1]);
+const RACE_KM=D.raceKm,GOAL_SEC=D.goalSec,goalPaceStr=fmtPaceS(GOAL_SEC);
+const tip=$("tip");
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function weekStart(t){const d=new Date(t);d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function legend(id,series){$(id).innerHTML=series.map(s=>'<i style="background:'+s.color+'"></i>'+s.name).join("")}
+
+// meteo
 const WX=[["thunder","temporale"],["storm","temporale"],["snow","neve"],["sleet","nevischio"],["rain","pioggia"],["shower","rovesci"],["drizzle","pioggerella"],["fog","nebbia"],["mist","foschia"],["haze","foschia"],["wind","ventoso"],["partly","parzialmente nuvoloso"],["mostly cloudy","molto nuvoloso"],["overcast","coperto"],["cloud","nuvoloso"],["clear","sereno"],["sun","soleggiato"],["fair","sereno"]];
 function itWx(d){const l=String(d||"").toLowerCase();for(const k of WX)if(l.indexOf(k[0])>=0)return k[1];return d||""}
 function wxTxt(r){
@@ -111,11 +131,8 @@ function wxTxt(r){
   if(r.wx)p.push(esc(itWx(r.wx)));
   return p.join(", ");
 }
-const tip=$("tip");
-function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
-function weekStart(t){const d=new Date(t);d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
-function legend(id,series){$(id).innerHTML=series.map(s=>'<i style="background:'+s.color+'"></i>'+s.name).join("")}
 
+// grafico generico (linee o barre) con suggerimenti al passaggio del mouse
 function draw(box,o){
   box.innerHTML="";
   const pts=[];o.series.forEach(s=>s.pts.forEach(p=>pts.push(p)));
@@ -134,7 +151,7 @@ function draw(box,o){
   const Y=v=>H-m.b-(v-lo)/(hi-lo)*(H-m.t-m.b);
   for(let i=0;i<=4;i++){
     const v=lo+(hi-lo)*i/4,y=Y(v);
-    mk("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"#ddd","stroke-width":1},svg);
+    mk("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"#2a313b","stroke-width":1},svg);
     const t=mk("text",{x:m.l-6,y:y+4,class:"ax","text-anchor":"end"},svg);t.textContent=o.yFmt(v);
   }
   for(let i=0;i<=4;i++){
@@ -144,8 +161,8 @@ function draw(box,o){
   }
   if(o.hline){
     const hy=Y(o.hline.y);
-    mk("line",{x1:m.l,x2:W-m.r,y1:hy,y2:hy,stroke:"#ff2e2e","stroke-width":2,"stroke-dasharray":"6 4"},svg);
-    const ht=mk("text",{x:W-m.r-4,y:hy-6,class:"ax","text-anchor":"end",style:"fill:#ff2e2e;font-weight:700"},svg);
+    mk("line",{x1:m.l,x2:W-m.r,y1:hy,y2:hy,stroke:"#b6ff3b","stroke-width":2,"stroke-dasharray":"6 4"},svg);
+    const ht=mk("text",{x:W-m.r-4,y:hy-6,class:"ax","text-anchor":"end",style:"fill:#b6ff3b;font-weight:700"},svg);
     ht.textContent=o.hline.label;
   }
   const anchors=[];
@@ -153,7 +170,7 @@ function draw(box,o){
     const s=o.series[0];
     s.pts.forEach(p=>{
       const xa=X(p.t)+3,xb=X(p.t+7*MS)-3,y=Y(p.y);
-      mk("rect",{x:xa,y:y,width:Math.max(xb-xa,2),height:Math.max(H-m.b-y,0),fill:s.color},svg);
+      mk("rect",{x:xa,y:y,width:Math.max(xb-xa,2),height:Math.max(H-m.b-y,0),rx:3,fill:s.color},svg);
       anchors.push({x:(xa+xb)/2,y:y,p:p});
     });
   }else{
@@ -161,12 +178,12 @@ function draw(box,o){
       const sp=s.pts.slice().sort((a,b)=>a.t-b.t);
       if(sp.length>1)mk("path",{d:sp.map((p,i)=>(i?"L":"M")+X(p.t).toFixed(1)+" "+Y(p.y).toFixed(1)).join(" "),fill:"none",stroke:s.color,"stroke-width":2.5,"stroke-linejoin":"round"},svg);
       sp.forEach(p=>{
-        mk("circle",{cx:X(p.t),cy:Y(p.y),r:3.5,fill:s.color,stroke:"#fff","stroke-width":1},svg);
+        mk("circle",{cx:X(p.t),cy:Y(p.y),r:3.5,fill:s.color,stroke:"#12161c","stroke-width":1},svg);
         anchors.push({x:X(p.t),y:Y(p.y),p:p});
       });
     });
   }
-  const hl=mk("circle",{r:7,fill:"none",stroke:"#111","stroke-width":2.5,display:"none"},svg);
+  const hl=mk("circle",{r:7,fill:"none",stroke:"#e6edf3","stroke-width":2,display:"none"},svg);
   const ov=mk("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:"transparent"},svg);
   ov.addEventListener("mousemove",ev=>{
     const rc=svg.getBoundingClientRect(),mx=ev.clientX-rc.left,my=ev.clientY-rc.top;
@@ -181,39 +198,43 @@ function draw(box,o){
   ov.addEventListener("mouseleave",()=>{hl.setAttribute("display","none");tip.style.display="none"});
 }
 
-function render(days){
-  const x0=TODAY-days*MS,x1=TODAY;
+function render(sel){
+  // "Dal piano" parte esattamente dal lunedi di inizio piano (nessun giorno prima)
+  const x1=TODAY;
+  const x0=sel==="piano"?tms(D.planStart):TODAY-sel*MS;
+  const days=sel==="piano"?Math.max(1,Math.round((TODAY-x0)/MS)+1):sel;
   const inR=d=>{const t=tms(d);return t>=x0&&t<=x1+MS};
   const runs=D.runs.filter(r=>inR(r.d));
   const rest=D.rest.filter(r=>inR(r.d));
+  const label=sel==="piano"?"dall'inizio del piano":"negli ultimi "+days+" giorni";
 
   // schede con i numeri principali
   const hrs=runs.filter(r=>r.hr).map(r=>r.hr);
   const totKm=runs.reduce((a,r)=>a+r.km,0),totMin=runs.reduce((a,r)=>a+r.min,0);
   const last=rest.length?rest[rest.length-1]:null;
   const kp=[
-    ["Corse",runs.length,"negli ultimi "+days+" giorni"],
-    ["Km totali",totKm.toFixed(1),"circa "+(totKm/(days/7)).toFixed(1)+" km a settimana"],
+    ["Corse",runs.length,label],
+    ["Km totali",totKm.toFixed(1),"circa "+(totKm/(Math.max(days,7)/7)).toFixed(1)+" km a settimana"],
     ["FC media corse",hrs.length?Math.round(avg(hrs)):"-","battiti al minuto"],
     ["FC a riposo",last?Math.round(last.v):"-",last?"ultima: "+fmtD(tms(last.d)):"nessun dato"],
-    ["Passo medio",totKm>0?fmtPace(totMin/totKm):"-","min/km"]
+    ["Passo medio",totKm>0?fmtPace(totMin/totKm):"-","min/km"],
+    ["Obiettivo",D.goalText,"passo "+goalPaceStr+" /km<br>soglia Garmin "+D.thr+" /km"]
   ];
-  kp.push(["Obiettivo","&lt; "+fmtDur(GOAL),"serve un passo medio di "+goalPaceStr+" /km"]);
   const v2=D.vo2.length?D.vo2[D.vo2.length-1]:null;
   kp.push(["VO2 max",v2?v2.v.toFixed(1):"-",v2?"ml/kg/min, al "+fmtD(tms(v2.d)):"nessun dato"]);
   $("kpis").innerHTML=kp.map(k=>'<div class="kpi"><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join("");
 
   // 1) FC nelle corse
-  const tipRun=(r,label,val)=>"<b>"+fmtD(tms(r.d))+"</b> "+esc(r.name)+"<br>"+r.km+" km &middot; "+label+" "+Math.round(val)+" bpm"+(wxTxt(r)?"<br>"+wxTxt(r):"");
+  const tipRun=(r,lab,val)=>"<b>"+fmtD(tms(r.d))+"</b> "+esc(r.name)+"<br>"+r.km+" km &middot; "+lab+" "+Math.round(val)+" bpm"+(wxTxt(r)?"<br>"+wxTxt(r):"");
   const s1=[
-    {name:"FC media",color:"#ff2e2e",pts:runs.filter(r=>r.hr).map(r=>({t:tms(r.d),y:r.hr,tip:tipRun(r,"FC media",r.hr)}))},
-    {name:"FC massima",color:"#111111",pts:runs.filter(r=>r.max).map(r=>({t:tms(r.d),y:r.max,tip:tipRun(r,"FC max",r.max)}))}
+    {name:"FC media",color:"#ff5c7a",pts:runs.filter(r=>r.hr).map(r=>({t:tms(r.d),y:r.hr,tip:tipRun(r,"FC media",r.hr)}))},
+    {name:"FC massima",color:"#ffb020",pts:runs.filter(r=>r.max).map(r=>({t:tms(r.d),y:r.max,tip:tipRun(r,"FC max",r.max)}))}
   ];
   legend("l1",s1);
   draw($("c1"),{series:s1,x0:x0,x1:x1,yFmt:v=>Math.round(v)});
 
   // 2) FC a riposo
-  const s2=[{name:"FC a riposo",color:"#ff2e2e",pts:rest.map(r=>({t:tms(r.d),y:r.v,tip:"<b>"+fmtD(tms(r.d))+"</b><br>"+Math.round(r.v)+" bpm a riposo"}))}];
+  const s2=[{name:"FC a riposo",color:"#ff5c7a",pts:rest.map(r=>({t:tms(r.d),y:r.v,tip:"<b>"+fmtD(tms(r.d))+"</b><br>"+Math.round(r.v)+" bpm a riposo"}))}];
   legend("l2",s2);
   draw($("c2"),{series:s2,x0:x0,x1:x1,yFmt:v=>Math.round(v)});
 
@@ -225,20 +246,20 @@ function render(days){
     const km=wk[w]||0;
     wpts.push({t:w,y:km,tip:"Settimana dal <b>"+fmtD(w)+"</b><br>"+km.toFixed(1)+" km"});
   }
-  const s3=[{name:"Km",color:"#ffb800",pts:wpts}];
+  const s3=[{name:"Km",color:"#38e1ff",pts:wpts}];
   legend("l3",s3);
   draw($("c3"),{series:s3,x0:weekStart(x0),x1:weekStart(x1)+7*MS,bars:true,yFmt:v=>Math.round(v)});
 
-  // 4) Passo
-  const s4=[{name:"Passo",color:"#111111",pts:runs.filter(r=>r.pace&&r.pace>2&&r.pace<15).map(r=>({t:tms(r.d),y:r.pace,tip:"<b>"+fmtD(tms(r.d))+"</b> "+esc(r.name)+"<br>"+r.km+" km &middot; "+fmtPace(r.pace)+" /km"+(wxTxt(r)?"<br>"+wxTxt(r):"")}))}];
+  // 4) Passo (con la linea del passo obiettivo)
+  const s4=[{name:"Passo",color:"#38e1ff",pts:runs.filter(r=>r.pace&&r.pace>2&&r.pace<15).map(r=>({t:tms(r.d),y:r.pace,tip:"<b>"+fmtD(tms(r.d))+"</b> "+esc(r.name)+"<br>"+r.km+" km &middot; "+fmtPace(r.pace)+" /km"+(wxTxt(r)?"<br>"+wxTxt(r):"")}))}];
   legend("l4",s4);
   draw($("c4"),{series:s4,x0:x0,x1:x1,yFmt:fmtPace,hline:{y:GOAL_SEC/60,label:"passo obiettivo "+goalPaceStr}});
 
   // 5) HRV
   const hv=D.hrv.filter(r=>inR(r.d));
   const s5=[
-    {name:"Ultima notte",color:"#ff2e2e",pts:hv.filter(r=>r.night).map(r=>({t:tms(r.d),y:r.night,tip:"<b>"+fmtD(tms(r.d))+"</b><br>HRV notte "+Math.round(r.night)+" ms"}))},
-    {name:"Media settimanale",color:"#111111",pts:hv.filter(r=>r.week).map(r=>({t:tms(r.d),y:r.week,tip:"<b>"+fmtD(tms(r.d))+"</b><br>HRV media sett. "+Math.round(r.week)+" ms"}))}
+    {name:"Ultima notte",color:"#38e1ff",pts:hv.filter(r=>r.night).map(r=>({t:tms(r.d),y:r.night,tip:"<b>"+fmtD(tms(r.d))+"</b><br>HRV notte "+Math.round(r.night)+" ms"}))},
+    {name:"Media settimanale",color:"#b6ff3b",pts:hv.filter(r=>r.week).map(r=>({t:tms(r.d),y:r.week,tip:"<b>"+fmtD(tms(r.d))+"</b><br>HRV media sett. "+Math.round(r.week)+" ms"}))}
   ];
   legend("l5",s5);
   $("k5").style.display=D.hrv.length?"":"none";
@@ -246,161 +267,261 @@ function render(days){
 
   // 6) Sonno
   const sl=D.sleep.filter(r=>inR(r.d));
-  const s6=[{name:"Ore di sonno",color:"#ffb800",pts:sl.map(r=>({t:tms(r.d),y:r.h,tip:"<b>"+fmtD(tms(r.d))+"</b><br>"+r.h.toFixed(1)+" ore di sonno"}))}];
+  const s6=[{name:"Ore di sonno",color:"#a78bfa",pts:sl.map(r=>({t:tms(r.d),y:r.h,tip:"<b>"+fmtD(tms(r.d))+"</b><br>"+r.h.toFixed(1)+" ore di sonno"}))}];
   legend("l6",s6);
   $("k6").style.display=D.sleep.length?"":"none";
   draw($("c6"),{series:s6,x0:x0,x1:x1,yFmt:v=>v.toFixed(1)});
 
   // 7) Peso
   const wg=D.weight.filter(r=>inR(r.d));
-  const s7=[{name:"Peso",color:"#111111",pts:wg.map(r=>({t:tms(r.d),y:r.kg,tip:"<b>"+fmtD(tms(r.d))+"</b><br>"+r.kg.toFixed(1)+" kg"}))}];
+  const s7=[{name:"Peso",color:"#e6edf3",pts:wg.map(r=>({t:tms(r.d),y:r.kg,tip:"<b>"+fmtD(tms(r.d))+"</b><br>"+r.kg.toFixed(1)+" kg"}))}];
   legend("l7",s7);
   $("k7").style.display=D.weight.length?"":"none";
   draw($("c7"),{series:s7,x0:x0,x1:x1,yFmt:v=>v.toFixed(1)});
 
   // 8) VO2 max
   const vr=D.vo2.filter(r=>inR(r.d));
-  const s8=[{name:"VO2 max (ml/kg/min)",color:"#ff2e2e",pts:vr.map(r=>({t:tms(r.d),y:r.v,tip:"<b>"+fmtD(tms(r.d))+"</b><br>VO2 max "+r.v.toFixed(1)}))}];
+  const s8=[{name:"VO2 max (ml/kg/min)",color:"#b6ff3b",pts:vr.map(r=>({t:tms(r.d),y:r.v,tip:"<b>"+fmtD(tms(r.d))+"</b><br>VO2 max "+r.v.toFixed(1)}))}];
   legend("l8",s8);
   if(D.vo2.length)draw($("c8"),{series:s8,x0:x0,x1:x1,yFmt:v=>v.toFixed(1)});
   else $("c8").innerHTML='<div class="empty">Garmin non ha restituito il VO2 max con questa chiave: guarda data/campi.txt</div>';
 
-  // tabella ultime corse
-  const rows=runs.slice().reverse().slice(0,12);
+  // ultimo record di ogni grafico
+  renderLast();
+
+  // tabella: solo le corse dall'inizio del piano
+  const psMs=tms(D.planStart);
+  const rows=D.runs.filter(r=>tms(r.d)>=psMs).slice().reverse();
   $("tbl").innerHTML=rows.length?'<table><tr><th>Data</th><th>Corsa</th><th>Km</th><th>Tempo</th><th>Passo</th><th>FC media</th><th>FC max</th><th>Meteo</th></tr>'+
-    rows.map(r=>"<tr><td>"+fmtD(tms(r.d))+"</td><td>"+esc(r.name)+"</td><td>"+r.km.toFixed(2)+"</td><td>"+fmtDur(r.min)+"</td><td>"+fmtPace(r.pace)+"</td><td>"+(r.hr?Math.round(r.hr):"-")+"</td><td>"+(r.max?Math.round(r.max):"-")+"</td><td>"+(wxTxt(r)||"-")+"</td></tr>").join("")+"</table>":'<div class="empty">Nessuna corsa in questo periodo</div>';
+    rows.map(r=>"<tr><td>"+fmtD(tms(r.d))+"</td><td>"+esc(r.name)+"</td><td>"+r.km.toFixed(2)+"</td><td>"+fmtDur(r.min)+"</td><td>"+fmtPace(r.pace)+"</td><td>"+(r.hr?Math.round(r.hr):"-")+"</td><td>"+(r.max?Math.round(r.max):"-")+"</td><td>"+(wxTxt(r)||"-")+"</td></tr>").join("")+"</table>":'<div class="empty">Ancora nessuna corsa dall\'inizio del piano ('+fmtD(psMs)+')</div>';
+}
+
+// ultimo valore registrato, mostrato accanto al titolo di ogni grafico
+function renderLast(){
+  const dt=d=>' <small>'+fmtD(tms(d))+'</small>';
+  const lastOf=(arr,f)=>{for(let i=arr.length-1;i>=0;i--)if(f(arr[i]))return arr[i];return null};
+  const set=(id,h)=>{$(id).innerHTML=h||"nessun dato"};
+  const rh=lastOf(D.runs,r=>r.hr);
+  set("t1",rh?"ultima corsa"+dt(rh.d)+" <b>FC media "+Math.round(rh.hr)+"</b>"+(rh.max?" &middot; max "+Math.round(rh.max):"")+" bpm":"");
+  const rr=D.rest.length?D.rest[D.rest.length-1]:null;
+  set("t2",rr?"<b>"+Math.round(rr.v)+" bpm</b>"+dt(rr.d):"");
+  const w0=weekStart(TODAY);
+  const wkm=D.runs.filter(r=>weekStart(tms(r.d))===w0).reduce((a,r)=>a+r.km,0);
+  set("t3","questa settimana <b>"+wkm.toFixed(1)+" km</b>");
+  const rp=lastOf(D.runs,r=>r.pace);
+  set("t4",rp?"ultima corsa"+dt(rp.d)+" <b>"+fmtPace(rp.pace)+" /km</b>":"");
+  const rv=D.vo2.length?D.vo2[D.vo2.length-1]:null;
+  set("t8",rv?"<b>"+rv.v.toFixed(1)+"</b>"+dt(rv.d):"");
+  const rhv=lastOf(D.hrv,r=>r.night||r.week);
+  set("t5",rhv?"<b>"+(rhv.night?"notte "+Math.round(rhv.night)+" ms":"media sett. "+Math.round(rhv.week)+" ms")+"</b>"+(rhv.night&&rhv.week?" &middot; media sett. "+Math.round(rhv.week)+" ms":"")+dt(rhv.d):"");
+  const rs=D.sleep.length?D.sleep[D.sleep.length-1]:null;
+  set("t6",rs?"<b>"+rs.h.toFixed(1)+" ore</b>"+dt(rs.d):"");
+  const rw=D.weight.length?D.weight[D.weight.length-1]:null;
+  set("t7",rw?"<b>"+rw.kg.toFixed(1)+" kg</b>"+dt(rw.d):"");
 }
 
 // ---------- piano di allenamento ----------
 const PLAN=D.plan,NW=PLAN.length;
+const EASY="6:00-6:30",REC="6:30-7:30";
+const WARM="15' facili prima ("+EASY+" /km), 10' di defaticamento dopo";
 const KIND={
-  fartlek:{lab:"Alta",cls:"p-hi",rpe:"7 nei tratti forti, 3 nei tratti lenti",pace:p=>"tratti forti "+rng("repL")+" /km, tratti lenti "+rng("rec")+" /km",zone:"sforzo sostenuto nei tratti forti",z:null,note:"Guida lo sforzo, non il battito: nelle ripetute la FC sale con ritardo."},
-  z4:{lab:"Alta",cls:"p-hi",rpe:"7-8 nelle ripetute, 2-3 nel resto",pace:p=>((p.w===4||p.w===9)?"ripetute brevi "+rng("repS"):"ripetute "+rng("repL"))+" /km, recupero "+rng("rec")+" /km",zone:"Z4",z:[0.80,0.90],note:"Ripetute controllate: non sprintare. L'ultima deve essere simile alla prima."},
-  z3z4:{lab:"Medio-alta",cls:"p-mid",rpe:"6-7",pace:p=>"tratti lunghi "+rng("thr")+" /km, recupero "+rng("rec")+" /km",zone:"Z3-Z4",z:[0.70,0.90],note:"Sono tratti lunghi: parti controllato, meglio finire forte che partire forte."},
-  attivazione:{lab:"Leggera",cls:"p-lo",rpe:"3-4 (i 4 allunghi da 20 secondi un po' piu vivaci)",pace:p=>"facile "+rng("easy")+" /km",zone:"Z2",z:[0.60,0.70],note:"E' solo una attivazione per la gara: non deve stancarti."},
-  lungo:{lab:"Facile",cls:"p-lo",rpe:"3-4",pace:p=>rng("easy")+" /km",zone:"Z2",z:[0.60,0.70],note:"Test della conversazione: devi riuscire a parlare per frasi. Se il battito sale, rallenta."},
-  gara:{lab:"Gara",cls:"p-race",rpe:"6-7, sostenuto ma controllato",pace:p=>"obiettivo "+goalPaceStr+" /km di media",zone:"ritmo gara",z:null,note:"Non partire troppo forte nei primi chilometri."}
+  rip:{lab:"Alta",cls:"p-hi",rpe:"7-8 nelle ripetute, 2-3 nel resto"},
+  sog:{lab:"Medio-alta",cls:"p-mid",rpe:"6-7: impegnativo ma controllato"},
+  test:{lab:"Massima",cls:"p-max",rpe:"9-10: 5 km a tutta"},
+  lungo:{lab:"Facile",cls:"p-lo",rpe:"3-4: devi riuscire a parlare"},
+  facile:{lab:"Facile (opzionale)",cls:"p-lo",rpe:"2-3"},
+  att:{lab:"Leggera",cls:"p-lo",rpe:"3-4 (gli allunghi un po' piu vivaci)"},
+  gara:{lab:"Gara",cls:"p-race",rpe:"7-8: impegnativo ma controllato nei primi 5 km"}
 };
+const SLOT_NAME={Q:"Qualita",L:"Lungo",F:"Facile (opzionale)"};
 
 // segni "fatto" premuti nel browser: restano su questo dispositivo, non toccano i file del computer
-const DONE_KEY="garmin_fatti_v1";
+const DONE_KEY="garmin_fatti_10k_v1";
 let marks={},storeOk=true;
 try{marks=JSON.parse(localStorage.getItem(DONE_KEY)||"{}")}catch(e){storeOk=false;marks={}}
 function saveMarks(){try{localStorage.setItem(DONE_KEY,JSON.stringify(marks))}catch(e){storeOk=false}}
 const baked=new Set(D.done||[]);
+// associazioni corsa -> seduta scelte da te con il menu (restano su questo dispositivo)
+const ASSOC_KEY="garmin_assoc_10k_v1";
+let assoc={};
+try{assoc=JSON.parse(localStorage.getItem(ASSOC_KEY)||"{}")}catch(e){storeOk=false;assoc={}}
+function saveAssoc(){try{localStorage.setItem(ASSOC_KEY,JSON.stringify(assoc))}catch(e){storeOk=false}}
+const RUN_BY_ID={};D.runs.forEach(r=>{RUN_BY_ID[r.id]=r});
 
 function weekMon(w){return weekStart(tms(D.planStart)+(w-1)*7*MS)}
+function weekRuns(s){return D.runs.filter(r=>{const t=tms(r.d);return t>=s-MS/2&&t<s+6.5*MS})}
 function matchPlan(){
   return PLAN.map(p=>{
     const s=weekMon(p.w);
-    const rs=D.runs.filter(r=>{const t=tms(r.d);return t>=s-MS/2&&t<s+6.5*MS}).slice().sort((a,b)=>b.km-a.km);
-    let a=null,b=null;
-    if(rs.length>=2){b=rs[0];a=rs[1]}
-    else if(rs.length===1){if(rs[0].km>=0.85*p.blo)b=rs[0];else a=rs[0]}
-    return {p:p,s:s,a:a,b:b};
+    const o={p:p,s:s,runs:weekRuns(s),Q:null,L:null,F:null};
+    ["Q","L","F"].forEach(k=>{const id=assoc[p.w+k];if(id&&RUN_BY_ID[id])o[k]=RUN_BY_ID[id]});
+    return o;
   });
 }
 function doneInfo(wk,k){
-  const r=k==="A"?wk.a:wk.b,id=wk.p.w+k;
+  const r=wk[k],id=wk.p.w+k;
   if(r)return {run:r,src:"garmin"};
   if(baked.has(id))return {src:"gia"};
   if(marks[id])return {src:"mark"};
   return null;
 }
 const fmtRun=r=>r.km.toFixed(1)+" km, "+fmtPace(r.pace)+" /km"+(r.hr?", FC "+Math.round(r.hr):"");
+
+// descrizione di una seduta: tipo di intensita, titolo, righe e consigli
+function sess(p,k){
+  const rows=[],notes=[];
+  let kind,title;
+  if(k==="Q"){
+    kind=p.qk;title="Qualita: "+p.q;
+    rows.push(["Seduta",esc(p.q)]);
+    rows.push(["Riscaldamento e defaticamento",WARM]);
+    if(kind!=="test")rows.push(["Recupero","trotto lentissimo "+REC+" /km, senza fermarti: il recupero vale a tempo"]);
+    if(kind==="rip")notes.push("Nelle ripetute brevi la FC nel recupero scende di piu (25-30 battiti o piu).");
+    if(kind==="sog")notes.push("Nelle ripetute lunghe a soglia la FC nel recupero scende poco (15-20 battiti): e normale. Riferimenti: soglia 4:48 /km (poi 4:43), ritmo gara 4:45 /km.");
+    if(kind==="test")notes.push("Controllo: 22:45 o meno = sei in linea con 47:30. 23:15-23:45 = punta a 48:00-49:00. 21:35 o meno = puoi passare al piano da 45:00.");
+    else notes.push("Se i ritmi crollano gia a meta seduta, allunga il recupero di 15-30'' oppure parti piu piano.");
+    notes.push("Se un allenamento di qualita va male per stanchezza, caldo o freddo, vai a sensazione e non forzare il ritmo.");
+    notes.push("Se salti la qualita, non recuperarla il giorno dopo: ripeti la stessa seduta la settimana successiva.");
+  }else if(k==="L"){
+    if(p.flag==="gara"){
+      kind="att";title="Attivazione: "+p.l;
+      rows.push(["Seduta",esc(p.l)]);
+      rows.push(["Passo","facile "+EASY+" /km, allunghi un po' piu vivaci"]);
+    }else{
+      kind="lungo";title="Lungo: "+p.l;
+      rows.push(["Corsa",esc(p.l)]);
+      rows.push(["Passo",EASY+" /km"+(p.l.indexOf("(")>=0?", poi il finale al ritmo indicato":"")]);
+      notes.push("Test della conversazione: devi riuscire a parlare.");
+    }
+  }else{
+    if(p.flag==="gara"){
+      kind="gara";title="GARA: 10 km";
+      rows.push(["Gara",esc(p.f)]);
+      rows.push(["Ritmo","parti a 4:50 nel primo km, poi stringi gradualmente fino a 4:45"]);
+      rows.push(["Riscaldamento","10-15' facili e 3-4 allunghi circa 20 minuti prima del via"]);
+      notes.push("Chi parte troppo forte in una 10 km paga negli ultimi 3 km.");
+      notes.push("Il ritmo gara a 4:45 dovrebbe sembrare impegnativo ma controllato nei primi 5 km.");
+    }else{
+      kind="facile";title="Facile: "+p.f;
+      rows.push(["Corsa",esc(p.f)+" facili"]);
+      rows.push(["Passo",EASY+" /km, con 4 allunghi da 20'' alla fine"]);
+      notes.push("E la seduta da saltare se hai solo 2 giorni.");
+    }
+  }
+  rows.push(["Sforzo percepito (1-10)",KIND[kind].rpe]);
+  return {kind:kind,title:title,rows:rows,notes:notes};
+}
+
 function renderPlan(){
   const nx=$("knext"),pl=$("kplan");
-  const has=!!D.planStart;
-  const bTxt=p=>(p.w===NW?"gara ":"")+(p.blo===p.bhi?p.blo+" km":p.blo+"-"+p.bhi+" km");
-  if(!has){
-    nx.innerHTML='<h2>Prossimo allenamento</h2><div class="empty">Per sapere qual e il prossimo allenamento serve la data di inizio del piano (riga PLAN_START in build.py).</div>';
-    pl.innerHTML='<h2>Piano di allenamento</h2><div class="tw"><table><tr><th>Sett.</th><th>Fase</th><th>Allenamento A (qualita)</th><th>Lungo B</th></tr>'+
-      PLAN.map(p=>"<tr><td>"+p.w+"</td><td>"+p.phase+"</td><td>"+esc(p.a)+"<br><small>circa "+p.akm.toFixed(1)+" km</small></td><td>"+bTxt(p)+"</td></tr>").join("")+"</table></div>";
-    return;
-  }
   const m=matchPlan();
   const curW=Math.round((weekStart(TODAY)-weekMon(1))/(7*MS))+1;
+  const sel=(wk,k)=>{
+    if(!wk.runs.length)return "";
+    const id=wk.p.w+k,cur=assoc[id]||"";
+    return '<br><select class="as" data-as="'+id+'"><option value="">'+(cur?"togli l'associazione":"associa una corsa...")+'</option>'+
+      wk.runs.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===cur?' selected':'')+'>'+fmtD(tms(r.d))+' - '+r.km.toFixed(1)+' km, '+fmtPace(r.pace)+' /km'+(r.hr?', FC '+Math.round(r.hr):'')+'</option>').join("")+'</select>';
+  };
   const st=(wk,k)=>{
     const i=doneInfo(wk,k);
-    if(i&&i.run)return '<span class="ok">fatto</span><br><small>'+fmtRun(i.run)+'</small>';
-    if(i&&i.src==="gia")return '<span class="ok">fatto</span><br><small>gia svolto</small>';
-    if(i&&i.src==="mark")return '<span class="ok">fatto</span><br><small>segnato da te - <a href="#" data-undo="'+wk.p.w+k+'">annulla</a></small>';
-    return wk.s+6*MS<TODAY?'<span class="no">non fatto</span>':'<span class="todo">da fare</span>';
+    let t;
+    if(i&&i.run)t='<span class="ok">fatto</span> <small>'+fmtRun(i.run)+'</small>';
+    else if(i&&i.src==="gia")t='<span class="ok">fatto</span> <small>gia svolto</small>';
+    else if(i&&i.src==="mark")t='<span class="ok">fatto</span> <small>segnato da te - <a href="#" data-undo="'+wk.p.w+k+'">annulla</a></small>';
+    else if(wk.s+6*MS<TODAY)t=k==="F"&&wk.p.flag!=="gara"?'<span class="todo">saltato</span>':'<span class="no">non fatto</span>';
+    else t=k==="F"&&wk.p.flag!=="gara"?'<span class="todo">opzionale</span>':'<span class="todo">da fare</span>';
+    return t+sel(wk,k);
   };
 
   // tabella del piano
-  pl.innerHTML='<h2>Piano di allenamento</h2><p class="hint">Dopo la sincronizzazione con Garmin le corse vengono abbinate da sole: in ogni settimana la piu lunga conta come lungo, l\'altra come qualita. Un segno "fatto" premuto a mano resta solo su questo dispositivo.</p><div class="tw"><table><tr><th>Sett.</th><th>Date</th><th>Fase</th><th>Allenamento A (qualita)</th><th>Fatto?</th><th>Lungo B</th><th>Fatto?</th></tr>'+
-    m.map(w=>{const p=w.p;return '<tr class="'+(p.w===curW?"now":"")+'"><td>'+p.w+'</td><td>'+fmtD(w.s)+' - '+fmtD(w.s+6*MS)+'</td><td>'+p.phase+'</td><td>'+esc(p.a)+'<br><small>circa '+p.akm.toFixed(1)+' km</small></td><td>'+st(w,"A")+'</td><td>'+bTxt(p)+'</td><td>'+st(w,"B")+'</td></tr>'}).join("")+'</table></div>';
+  let nDone=0,nTot=0;
+  m.forEach(w=>{["Q","L"].forEach(k=>{nTot++;if(doneInfo(w,k))nDone++});if(w.p.flag==="gara"){nTot++;if(doneInfo(w,"F"))nDone++}});
+  let html='<h2>Piano di allenamento</h2><p class="hint">Sedute fondamentali fatte: '+nDone+' su '+nTot+'. Per ogni seduta scegli dal menu la corsa che hai fatto: compaiono le corse di quella settimana. Le associazioni e i segni "fatto" restano solo su questo dispositivo.</p><div class="tw"><table><tr><th>Sett.</th><th>Date</th><th>Qualita</th><th>Lungo</th><th>Facile (opz.)</th></tr>';
+  let ph="";
+  m.forEach(w=>{
+    const p=w.p;
+    if(p.phase!==ph){ph=p.phase;html+='<tr class="ph"><td colspan="5">'+esc(ph)+'</td></tr>'}
+    const badge=p.flag==="scarico"?'<span class="badge b-sc">scarico</span>':p.flag==="test"?'<span class="badge b-te">test</span>':p.flag==="gara"?'<span class="badge b-ga">gara</span>':"";
+    html+='<tr class="'+(p.w===curW?"now":"")+'"><td><b>'+p.w+'</b>'+badge+'</td><td>'+fmtD(w.s)+' - '+fmtD(w.s+6*MS)+'</td>'+
+      '<td>'+esc(p.q)+'<br>'+st(w,"Q")+'</td><td>'+esc(p.l)+'<br>'+st(w,"L")+'</td><td>'+esc(p.f)+'<br>'+st(w,"F")+'</td></tr>';
+  });
+  pl.innerHTML=html+'</table></div>';
+  pl.querySelectorAll("select[data-as]").forEach(sl=>{sl.onchange=()=>{
+    const id=sl.dataset.as,v=sl.value,w=+id.slice(0,-1);
+    if(!v)delete assoc[id];
+    else{["Q","L","F"].forEach(k=>{if(assoc[w+k]===v)delete assoc[w+k]});assoc[id]=v;delete marks[id]}
+    saveAssoc();saveMarks();renderPlan();
+  }});
   pl.querySelectorAll("[data-undo]").forEach(a=>{a.onclick=ev=>{ev.preventDefault();delete marks[a.dataset.undo];saveMarks();renderPlan()}});
 
-  // prossimo allenamento: il primo non ancora fatto, dalla settimana in corso in poi
+  // allenamenti della settimana: quella del primo allenamento non ancora fatto
   let n=null;
   if(curW<=NW){
     for(let i=Math.max(curW,1)-1;i<NW&&!n;i++){
-      if(!doneInfo(m[i],"A"))n={w:i+1,k:"A"};
-      else if(!doneInfo(m[i],"B"))n={w:i+1,k:"B"};
+      const w=m[i];
+      if(!doneInfo(w,"Q"))n={w:i+1,k:"Q"};
+      else if(!doneInfo(w,"L"))n={w:i+1,k:"L"};
+      else if(!doneInfo(w,"F")&&(i+1===curW||w.p.flag==="gara"))n={w:i+1,k:"F"};
     }
     if(n&&curW<1)n.before=1;
   }
-  if(!n){nx.innerHTML='<h2>Prossimo allenamento</h2><div class="empty">Il piano e concluso: non ci sono altri allenamenti in programma.</div>';return}
-  const p=PLAN[n.w-1],isA=n.k==="A";
-  const kk=isA?p.akind:(p.w===NW?"gara":"lungo"),K=KIND[kk];
-  const title=isA?p.a:(p.w===NW?"Mezza maratona (gara)":"Lungo aerobico");
-  const dist=isA?"circa "+p.akm.toFixed(1)+" km in totale":bTxt(p).replace("gara ","");
-  const s=weekMon(p.w);
-  const when="Settimana "+p.w+" ("+fmtD(s)+" - "+fmtD(s+6*MS)+")"+(n.before?" - il piano parte il "+fmtD(weekMon(1)):"");
-  const mx=Math.max(0,...D.runs.map(r=>r.max||0));
-  const hr=K.z?(mx?Math.round(K.z[0]*mx)+"-"+Math.round(K.z[1]*mx)+" bpm <small>(stima provvisoria dal tuo massimo registrato: "+Math.round(mx)+" bpm)</small>":"serve almeno una corsa con la FC registrata"):"il piano non fissa un valore: guida lo sforzo";
-  const rows=[
-    ["Distanza",dist],
-    ["Passo",K.pace(p)+(isA&&p.w<NW?"<br><small>riscaldamento 12' e defaticamento 10' a passo facile ("+rng("easy")+" /km)</small>":"")],
-    ["Zona",K.zone],
-    ["Battiti (bpm)",hr],
-    ["Sforzo percepito (1-10)",K.rpe]
-  ];
-  const rem=[K.note];
+  if(!n){nx.innerHTML='<h2>Allenamenti della settimana</h2><div class="empty">Per ora non ci sono altri allenamenti in programma.</div>';return}
+  const p=PLAN[n.w-1],wk=m[n.w-1],s=weekMon(p.w);
+  const tag=p.flag==="scarico"?" - settimana di scarico":p.flag==="test"?" - settimana del test":p.flag==="gara"?" - settimana della gara":"";
+  const when="Settimana "+p.w+" ("+fmtD(s)+" - "+fmtD(s+6*MS)+")"+tag+(n.before?" - il piano parte il "+fmtD(weekMon(1)):"");
+  const blocks=["Q","L","F"].map(k=>{
+    const S=sess(p,k),K=KIND[S.kind],info=doneInfo(wk,k),isNext=k===n.k;
+    const done=info?'<span class="ok">fatto</span>'+(info.run?' <small>'+fmtRun(info.run)+'</small>':''):'';
+    return '<div class="sb'+(isNext?' nextone':'')+(info?' isdone':'')+'">'+
+      '<div class="sh"><span class="pill '+K.cls+'">Intensita: '+K.lab+'</span>'+(isNext?'<span class="badge b-ga">prossimo</span>':'')+done+'</div>'+
+      '<div class="nx"><b>'+esc(S.title)+'</b></div>'+
+      '<table class="kv">'+S.rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("")+'</table>'+
+      '<ul class="rem">'+S.notes.map(x=>"<li>"+x+"</li>").join("")+'</ul>'+
+      (info?'':'<button class="btn" data-mk="'+p.w+k+'">Fatto: segna come svolto</button>')+'</div>';
+  }).join("");
+  const shared=[];
+  if(p.flag==="scarico")shared.push("Settimana di scarico: puoi ridurre i volumi del 20%.");
+  if(p.w>=16)shared.push("Le ultime 3 settimane non vanno tagliate: si riduce il volume, l'intensita resta.");
+  shared.push("Dolore che peggiora correndo: meglio un giorno di stop che una settimana persa.");
   const lr=D.runs.length?D.runs[D.runs.length-1]:null;
-  if(lr&&lr.hr&&mx){
-    const q=lr.hr/mx;
-    rem.push("Nell'ultima corsa ("+fmtD(tms(lr.d))+") la FC media e stata circa il "+Math.round(q*100)+"% del tuo massimo registrato.");
-    if((kk==="lungo"||kk==="attivazione")&&q>0.72)rem.push("Questo allenamento e facile: punta a stare sotto il 70% del massimo e, se serve, rallenta.");
-    if((kk==="z4"||kk==="z3z4"||kk==="fartlek")&&q>0.85)rem.push("L'ultima corsa e stata molto intensa: se ti senti stanco riduci di una ripetizione.");
-  }
-  const lg=Math.max(0,...D.runs.map(r=>r.km));
-  if(kk==="lungo"&&p.blo>lg+3)rem.push("Il lungo previsto ("+p.blo+" km) e molto piu lungo della tua corsa piu lunga recente ("+lg.toFixed(1)+" km): come dice il piano, meglio ripetere o ridurre le settimane iniziali che saltare in avanti.");
-  rem.push("Dopo la corsa scrivimi in chat come ti sei sentito: adatto il consiglio.");
-  nx.innerHTML='<h2>Prossimo allenamento</h2><div class="nx"><span class="pill '+K.cls+'">Intensita consigliata: '+K.lab+'</span><b>'+esc(title)+'</b></div><div class="when">'+when+'</div>'+
-    '<table class="kv">'+rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("")+'</table><ul class="rem">'+rem.map(x=>"<li>"+x+"</li>").join("")+'</ul>'+
-    '<button class="btn" id="markdone">Fatto: segna come svolto</button><div class="hint">Dopo la sincronizzazione Garmin la tabella mostrera i dati veri della corsa.'+(storeOk?'':' Attenzione: questo browser non permette di salvare il segno, resta solo finche la pagina e aperta.')+'</div>';
-  $("markdone").onclick=()=>{marks[n.w+n.k]=D.today;saveMarks();renderPlan()};
+  if(lr)shared.push("La tua ultima corsa ("+fmtD(tms(lr.d))+"): "+fmtRun(lr)+".");
+  shared.push("Dopo ogni corsa scrivimi in chat come ti sei sentito: adatto il consiglio.");
+  nx.innerHTML='<h2>Allenamenti della settimana</h2><div class="when">'+when+'</div><div class="sgrid">'+blocks+'</div>'+
+    '<ul class="rem">'+shared.map(x=>"<li>"+x+"</li>").join("")+'</ul>'+
+    '<div class="hint">Dopo la corsa sincronizza l\'orologio e associala alla seduta dal menu nella tabella del piano.'+(storeOk?'':' Attenzione: questo browser non permette di salvare il segno, resta solo finche la pagina e aperta.')+'</div>';
+  nx.querySelectorAll("[data-mk]").forEach(b=>{b.onclick=()=>{marks[b.dataset.mk]=D.today;saveMarks();renderPlan()}});
 }
 
 function renderPaces(){
   const rows=[
-    ["Recupero","rec","corsetta molto facile, respiro tranquillo (FC in Z1-Z2)"],
-    ["Fondo lento / lungo","easy","riesci a parlare per frasi complete (Z2)"],
-    ["Ritmo sostenuto (Z3-Z4)","thr","impegnativo ma controllato, sforzo 6-7 su 10"],
-    ["Ripetute lunghe (1.000-2.000 m, tratti da 3-4')","repL","veloce ma regolare, sforzo 7-8 su 10"],
-    ["Ripetute brevi (400-800 m)","repS","veloce ma non uno sprint, sforzo 7-8 su 10"]
+    ["Facile / lungo",EASY,"devi riuscire a parlare"],
+    ["Recupero tra le ripetute",REC,"trotto lentissimo, passi corti, braccia e spalle morbide; dopo il tempo indicato riparti"],
+    ["Soglia","4:48, poi 4:43","impegnativo ma controllato"],
+    ["Ritmo gara",goalPaceStr,"nei primi 5 km deve sembrare impegnativo ma controllato"],
+    ["Ripetute brevi","4:33-4:40","veloci ma non uno sprint"]
   ];
-  $("kpaces").innerHTML='<h2>Passi di riferimento</h2><p class="hint">Passi indicativi per le tue sedute, in minuti al km. Sono stime di massima, non valori misurati: se ti sembrano troppo facili o troppo difficili dimmelo e li correggo.</p><div class="tw"><table><tr><th>Tipo di corsa</th><th>Passo (min/km)</th><th>Come si riconosce</th></tr>'+
-    rows.map(r=>"<tr><td>"+r[0]+"</td><td><b>"+rng(r[1])+"</b></td><td>"+r[2]+"</td></tr>").join("")+
-    '<tr><td>Passo obiettivo gara</td><td><b>'+goalPaceStr+'</b></td><td>serve per stare sotto 1:50</td></tr></table></div>';
+  $("kpaces").innerHTML='<h2>Passi di riferimento</h2><p class="hint">Dal tuo piano. Passi in minuti al km. Soglia Garmin: '+D.thr+' /km.</p><div class="tw"><table><tr><th>Tipo di corsa</th><th>Passo (min/km)</th><th>Come si riconosce</th></tr>'+
+    rows.map(r=>"<tr><td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td></tr>").join("")+'</table></div>';
 }
 
-// intestazione e conto alla rovescia
-$("title").textContent=D.race?D.race.name:"Corsa";
+// intestazione, anello dei giorni alla gara
+$("title").innerHTML=esc(D.race.name).toUpperCase().replace(" ","&nbsp;")+" <span>"+fmtD(tms(D.race.date))+"</span>";
+$("goalline").textContent="Obiettivo "+D.goalText+" ("+goalPaceStr+" /km) - gara l'"+new Date(tms(D.race.date)).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
 $("upd").textContent="Dati aggiornati al "+D.pulled;
-if(D.race&&D.race.date){
-  const left=Math.ceil((tms(D.race.date)-Date.now())/MS);
-  if(left>=0){$("days").textContent=left;$("racename").textContent="giorni alla gara";$("count").style.display="block"}
-}
+(function(){
+  const total=Math.round((tms(D.race.date)-tms(D.planStart))/MS)+1;
+  const el=Math.max(0,Math.min(total,Math.round((TODAY-tms(D.planStart))/MS)+1));
+  const left=Math.max(0,Math.ceil((tms(D.race.date)-Date.now())/MS));
+  const C=2*Math.PI*50;
+  $("ringp").setAttribute("stroke-dasharray",(el/total*C).toFixed(1)+" "+C.toFixed(1));
+  $("ringn").textContent=left;
+})();
 
 // pulsanti periodo
-const ranges=[30,60,90];let cur=90;
+const ranges=[30,60,90,"piano"];let cur=90;
 function bar(){
-  $("bar").innerHTML=ranges.map(r=>'<button data-d="'+r+'" class="'+(r===cur?"on":"")+'">'+r+' giorni</button>').join("");
-  $("bar").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=+b.dataset.d;bar();render(cur)});
+  $("bar").innerHTML=ranges.map(r=>'<button data-d="'+r+'" class="'+(r===cur?"on":"")+'">'+(r==="piano"?"Dal piano":r+" giorni")+'</button>').join("");
+  $("bar").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.d==="piano"?"piano":+b.dataset.d;bar();render(cur)});
 }
 bar();render(cur);renderPlan();renderPaces();
 let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>render(cur),200)});
@@ -408,4 +529,4 @@ let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>
 </body>
 </html>
 
-<!-- last-sync: 2026-11-16 16:10:19 -->
+<!-- last-sync: 2026-12-13 13:57:16 -->
